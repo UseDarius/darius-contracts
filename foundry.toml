@@ -1,0 +1,27 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+optimizer = true
+optimizer_runs = 1000
+via_ir = false
+evm_version = "cancun"
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = false
+
+# Stateful fuzzing (DariusKeys.invariant.t.sol). The handler contains every
+# expected revert in try/catch, so a revert that reaches the fuzzer is a bug in
+# the handler itself and should fail the run.
+[invariant]
+runs = 64
+depth = 80
+fail_on_revert = true
+
+[fuzz]
+runs = 512
